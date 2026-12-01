@@ -15,6 +15,35 @@
 <link rel="stylesheet" href="/assets/fonts.css?v={{ ver }}">
 <link rel="stylesheet" href="/assets/site.css?v={{ ver }}">
 {% if ld %}<script type="application/ld+json">{{ ld|safe }}</script>{% endif %}
+<!-- Meta Pixel Code (laadt pas na toestemming) -->
+<script>
+window.bloomLoadPixel=function(){
+if(window.fbq)return;
+!function(f,b,e,v,n,t,s)
+{if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+n.queue=[];t=b.createElement(e);t.async=!0;
+t.src=v;s=b.getElementsByTagName(e)[0];
+s.parentNode.insertBefore(t,s)}(window, document,'script',
+'https://connect.facebook.net/en_US/fbevents.js');
+fbq('init', '1902687037756438');
+fbq('track', 'PageView');
+};
+(function(){var c=null;try{c=localStorage.getItem('bloom_cookies');}catch(e){}
+if(c==='ja')window.bloomLoadPixel();})();
+</script>
+<!-- End Meta Pixel Code -->
+<style>
+#cookiebar{position:fixed;left:16px;right:16px;bottom:16px;z-index:9999;max-width:560px;margin:0 auto;background:#F6F1EA;color:inherit;border:1px solid rgba(0,0,0,.12);border-radius:14px;box-shadow:0 8px 30px rgba(0,0,0,.12);padding:18px 20px;font-size:15px;line-height:1.5}
+#cookiebar[hidden]{display:none}
+#cookiebar p{margin:0 0 14px}
+#cookiebar a{color:var(--accent);text-decoration:underline}
+#cookiebar .cb-knoppen{display:flex;gap:10px;flex-wrap:wrap}
+#cookiebar button{font:inherit;cursor:pointer;border-radius:999px;padding:9px 20px;border:1px solid var(--accent);background:transparent;color:inherit}
+#cookiebar button.cb-ja{background:var(--accent);color:#fff}
+.cookie-link{background:none;border:0;padding:0;font:inherit;color:inherit;cursor:pointer;text-decoration:underline}
+</style>
 </head>
 <body data-fs="{{ s.formspree_url }}" data-gs="{{ s.script_url }}">
 <header>
@@ -32,7 +61,28 @@
 </nav>
 </header>
 {% block main %}{% endblock %}
-<footer><div><a href="{{ s.instagram }}">Instagram</a><a href="/privacy/">Privacybeleid</a></div><div>{{ s.plaats }}, België · From the first flower to the last memory.</div></footer>
+<footer><div><a href="{{ s.instagram }}">Instagram</a><a href="/privacy/">Privacybeleid</a> <button type="button" class="cookie-link" id="cb-open">Cookie-instellingen</button></div><div>{{ s.plaats }}, België · From the first flower to the last memory.</div></footer>
+<div id="cookiebar" role="dialog" aria-live="polite" aria-label="Cookies" hidden>
+<p>Mag ik cookies gebruiken? Zo kan ik via Meta (Facebook &amp; Instagram) meten hoe bezoekers mijn website vinden en je relevante berichten tonen. Meer info in mijn <a href="/privacy/">privacybeleid</a>.</p>
+<div class="cb-knoppen">
+<button type="button" class="cb-ja" id="cb-ja">Akkoord</button>
+<button type="button" id="cb-nee">Weigeren</button>
+</div>
+</div>
+<script>
+(function(){
+var bar=document.getElementById('cookiebar');
+function lees(){try{return localStorage.getItem('bloom_cookies');}catch(e){return null;}}
+function bewaar(v){try{localStorage.setItem('bloom_cookies',v);}catch(e){}}
+if(!lees())bar.hidden=false;
+document.getElementById('cb-ja').onclick=function(){bewaar('ja');bar.hidden=true;window.bloomLoadPixel();};
+document.getElementById('cb-nee').onclick=function(){
+var vorige=lees();bewaar('nee');bar.hidden=true;
+if(vorige==='ja')location.reload();
+};
+document.getElementById('cb-open').onclick=function(){bar.hidden=false;};
+})();
+</script>
 <script src="/assets/site.js?v={{ ver }}" defer></script>
 </body>
 </html>
