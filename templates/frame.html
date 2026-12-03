@@ -11,9 +11,9 @@
 <section class="sec" id="pricing"><div class="eyebrow">05</div><h2 class="t">Pricing</h2>
 <h3 class="sub3">Vlakke inlijsting</h3><div class="grid4">{% for x in pr.vlak %}{{ price(x.naam,x.prijs,'incl. 21% btw') }}{% endfor %}</div>
 <h3 class="sub3">Shadowbox</h3><div class="grid4">{% for x in pr.shadowbox %}{{ price(x.naam,x.prijs,'incl. 21% btw') }}{% endfor %}</div>
-<p class="note">{{ pr.opmerking }}</p><p style="text-align:center;margin-top:8px"><a class="btn" href="{{ s.brochure_frame }}" download>Download de folder (PDF)</a></p></section>
+<p class="note">{{ pr.opmerking }}</p><p style="text-align:center;margin-top:8px;display:flex;gap:0 14px;justify-content:center;flex-wrap:wrap"><a class="btn" href="#reserve">Reserve your date</a><a class="btn ghost" href="{{ s.brochure_frame }}" download>Download de folder (PDF)</a></p></section>
 {% if D.faq.frame %}<section class="sec" id="faq" style="max-width:800px"><div class="eyebrow">06</div><h2 class="t">FAQ</h2>{{ faq(D.faq.frame) }}</section>{% endif %}
-<section class="band center" id="reserve"><div class="sec"><h2 class="lead">{{ p.afsluit_kop }}</h2><div class="txt"><p>{{ p.afsluit_tekst }}</p></div>
+<section class="band center" id="reserve" style="scroll-margin-top:70px"><div class="sec"><h2 class="lead">{{ p.afsluit_kop }}</h2><div class="txt"><p>{{ p.afsluit_tekst }}</p></div>
 <form class="form" id="f" data-dienst="The Bloom Frame">
 <div><label for="r1">Voornaam</label><input id="r1" required></div>
 <div><label for="r2">Achternaam</label><input id="r2" required></div>

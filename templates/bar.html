@@ -10,9 +10,9 @@
 <section class="sec" id="pricing"><div class="eyebrow">05</div><h2 class="t">Pricing &amp; packages</h2>
 <div style="max-width:380px;margin:0 auto 20px">{{ price(pr.verhuur_naam,pr.verhuur_prijs,pr.verhuur_omschrijving) }}</div>
 <h3 class="sub3">Bloemenpakketten</h3><div class="grid4">{% for x in pr.pakketten %}{{ price(x.naam,x.prijs) }}{% endfor %}</div>
-<p class="note">{{ pr.opmerking }}</p><p style="text-align:center;margin-top:8px"><a class="btn" href="{{ s.brochure_bar }}" download>Download de folder (PDF)</a></p></section>
+<p class="note">{{ pr.opmerking }}</p><p style="text-align:center;margin-top:8px;display:flex;gap:0 14px;justify-content:center;flex-wrap:wrap"><a class="btn" href="#request">Request your date</a><a class="btn ghost" href="{{ s.brochure_bar }}" download>Download de folder (PDF)</a></p></section>
 {% if D.faq.bar %}<section class="sec" id="faq" style="max-width:800px"><div class="eyebrow">06</div><h2 class="t">FAQ</h2>{{ faq(D.faq.bar) }}</section>{% endif %}
-<section class="band center" id="request"><div class="sec"><h2 class="lead">{{ p.afsluit_kop }}</h2><div class="txt"><p>{{ p.afsluit_tekst }}</p></div>
+<section class="band center" id="request" style="scroll-margin-top:70px"><div class="sec"><h2 class="lead">{{ p.afsluit_kop }}</h2><div class="txt"><p>{{ p.afsluit_tekst }}</p></div>
 <form class="form" id="f" data-dienst="The Bloom Bar">
 <div class="full"><label for="n">Voornaam en achternaam</label><input id="n" required></div>
 <div><label for="e">E-mailadres</label><input id="e" type="email" required></div>
