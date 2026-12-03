@@ -16,9 +16,18 @@
 <link rel="stylesheet" href="/assets/fonts.css?v={{ ver }}">
 <link rel="stylesheet" href="/assets/site.css?v={{ ver }}">
 {% if ld %}<script type="application/ld+json">{{ ld|safe }}</script>{% endif %}
-<!-- Meta Pixel Code (laadt pas na toestemming) -->
+<!-- Google Analytics + Meta Pixel (laden pas na toestemming) -->
 <script>
+window.bloomLoadGA=function(){
+if(window.gtag)return;
+window.dataLayer=window.dataLayer||[];
+window.gtag=function(){dataLayer.push(arguments);};
+gtag('js',new Date());
+gtag('config','G-K2Z0JFQNH1');
+var g=document.createElement('script');g.async=true;g.src='https://www.googletagmanager.com/gtag/js?id=G-K2Z0JFQNH1';document.head.appendChild(g);
+};
 window.bloomLoadPixel=function(){
+window.bloomLoadGA();
 if(window.fbq)return;
 !function(f,b,e,v,n,t,s)
 {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
@@ -64,7 +73,7 @@ if(c==='ja')window.bloomLoadPixel();})();
 {% block main %}{% endblock %}
 <footer><div><a href="{{ s.instagram }}">Instagram</a><a href="/privacy/">Privacybeleid</a> <button type="button" class="cookie-link" id="cb-open">Cookie-instellingen</button></div><div>{{ s.plaats }}, België · From the first flower to the last memory.</div></footer>
 <div id="cookiebar" role="dialog" aria-live="polite" aria-label="Cookies" hidden>
-<p>Mag ik cookies gebruiken? Zo kan ik via Meta (Facebook &amp; Instagram) meten hoe bezoekers mijn website vinden en je relevante berichten tonen. Meer info in mijn <a href="/privacy/">privacybeleid</a>.</p>
+<p>Mag ik cookies gebruiken? Zo kan ik met Google Analytics en Meta (Facebook &amp; Instagram) meten hoe bezoekers mijn website vinden en gebruiken, en je relevante berichten tonen. Meer info in mijn <a href="/privacy/">privacybeleid</a>.</p>
 <div class="cb-knoppen">
 <button type="button" class="cb-ja" id="cb-ja">Akkoord</button>
 <button type="button" id="cb-nee">Weigeren</button>
