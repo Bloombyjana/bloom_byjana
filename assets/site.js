@@ -1,3 +1,24 @@
+/* Meta-gebeurtenissen: worden alleen verstuurd als de bezoeker cookies aanvaardde */
+window.bloomTrack=function(n,p,eigen){try{if(window.fbq)fbq(eigen?'trackCustom':'track',n,p||{})}catch(e){}};
+(function(){
+var dienst={'/the-bloom-frame/':'The Bloom Frame','/the-bloom-bar/':'The Bloom Bar','/the-bloom-florals/':'The Bloom Florals'}[location.pathname];
+var gedaan=false,diep=false;
+function bekeken(){if(gedaan||!window.fbq)return;gedaan=true;
+if(dienst)bloomTrack('ViewContent',{content_name:dienst,content_category:'Dienst'});}
+bekeken();
+var laad=window.bloomLoadPixel;
+if(laad)window.bloomLoadPixel=function(){laad();bekeken()};
+document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a');if(!a)return;var h=a.getAttribute('href')||'';
+if(/\.pdf($|\?)/i.test(h)||a.hasAttribute('download'))bloomTrack('BrochureDownload',{content_name:dienst||document.title,bestand:h},true);
+else if(/^mailto:/i.test(h))bloomTrack('Contact',{methode:'E-mail'});
+else if(/^tel:/i.test(h))bloomTrack('Contact',{methode:'Telefoon'});
+else if(/wa\.me|whatsapp/i.test(h))bloomTrack('Contact',{methode:'WhatsApp'});
+else if(/instagram\.com/i.test(h))bloomTrack('InstagramKlik',{pagina:location.pathname},true);});
+var fs=document.getElementById('f'),begon=false;
+if(fs)fs.addEventListener('focusin',function(){if(begon)return;begon=true;bloomTrack('FormulierGestart',{content_name:fs.getAttribute('data-dienst')||'Contact'},true)});
+window.addEventListener('scroll',function(){if(diep)return;var h=document.documentElement;
+if((h.scrollTop+innerHeight)/h.scrollHeight>=.75){diep=true;bloomTrack('PaginaGelezen',{pagina:location.pathname},true)}},{passive:true});
+})();
 (function(){
 var $=function(i){return document.getElementById(i)},B=document.body,FS=B.getAttribute('data-fs'),GS=B.getAttribute('data-gs');
 var m=$('menu'),b=$('mb');
@@ -17,5 +38,5 @@ if(!d.dienst)d.dienst=d['Gewenste dienst']||'Contact';
 var bt=f.querySelector('button[type=submit]'),tx=bt.textContent;bt.disabled=true;bt.textContent='Bezig met verzenden...';
 fetch(FS,{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(d)}).then(function(r){if(!r.ok)throw 0;
 if(GS)fetch(GS,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(d)}).catch(function(){});
-f.style.display='none';$('ty').style.display='block';$('ty').scrollIntoView({behavior:'smooth',block:'center'})}).catch(function(){bt.disabled=false;bt.textContent=tx;alert('Er liep iets fout. Probeer opnieuw of mail naar Bloom_byjana@outlook.com')})})}
+bloomTrack('Lead',{content_name:d.dienst||'Contact',content_category:'Formulier'});f.style.display='none';$('ty').style.display='block';$('ty').scrollIntoView({behavior:'smooth',block:'center'})}).catch(function(){bt.disabled=false;bt.textContent=tx;alert('Er liep iets fout. Probeer opnieuw of mail naar Bloom_byjana@outlook.com')})})}
 })();
