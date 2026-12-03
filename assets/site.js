@@ -1,9 +1,10 @@
 /* Meta-gebeurtenissen: worden alleen verstuurd als de bezoeker cookies aanvaardde */
-window.bloomTrack=function(n,p,eigen){try{if(window.fbq)fbq(eigen?'trackCustom':'track',n,p||{})}catch(e){}};
+window.bloomTrack=function(n,p,eigen){try{if(window.fbq)fbq(eigen?'trackCustom':'track',n,p||{})}catch(e){}
+try{if(window.gtag){var g={Lead:'generate_lead',ViewContent:'bekijk_dienst',Contact:'contact',BrochureDownload:'brochure_download',FormulierGestart:'formulier_gestart',InstagramKlik:'instagram_klik',PaginaGelezen:'pagina_gelezen'}[n]||n;gtag('event',g,p||{})}}catch(e){}};
 (function(){
 var dienst={'/the-bloom-frame/':'The Bloom Frame','/the-bloom-bar/':'The Bloom Bar','/the-bloom-florals/':'The Bloom Florals'}[location.pathname];
 var gedaan=false,diep=false;
-function bekeken(){if(gedaan||!window.fbq)return;gedaan=true;
+function bekeken(){if(gedaan||!(window.fbq||window.gtag))return;gedaan=true;
 if(dienst)bloomTrack('ViewContent',{content_name:dienst,content_category:'Dienst'});}
 bekeken();
 var laad=window.bloomLoadPixel;
