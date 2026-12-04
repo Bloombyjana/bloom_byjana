@@ -10,7 +10,11 @@ bekeken();
 var laad=window.bloomLoadPixel;
 if(laad)window.bloomLoadPixel=function(){laad();bekeken()};
 document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a');if(!a)return;var h=a.getAttribute('href')||'';
-if(/\.pdf($|\?)/i.test(h)||a.hasAttribute('download'))bloomTrack('BrochureDownload',{content_name:dienst||document.title,bestand:h},true);
+if(/\.pdf($|\?)/i.test(h)||a.hasAttribute('download')){bloomTrack('BrochureDownload',{content_name:dienst||document.title,bestand:h},true);
+/* melding per mail via Formspree, zoals op de vorige site (anoniem, los van cookies) */
+var naam=/bar/i.test(h)?'The Bloom Bar':/frame/i.test(h)?'The Bloom Frame':(dienst||h);
+var fsu=document.body.getAttribute('data-fs');
+if(fsu)try{fetch(fsu,{method:'POST',keepalive:true,headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify({_subject:'📄 PDF gedownload: '+naam,type:'PDF-download',brochure:naam,moment:new Date().toLocaleString('nl-BE',{dateStyle:'long',timeStyle:'short'}),pagina:location.href})}).catch(function(){})}catch(x){}}
 else if(/^mailto:/i.test(h))bloomTrack('Contact',{methode:'E-mail'});
 else if(/^tel:/i.test(h))bloomTrack('Contact',{methode:'Telefoon'});
 else if(/wa\.me|whatsapp/i.test(h))bloomTrack('Contact',{methode:'WhatsApp'});
