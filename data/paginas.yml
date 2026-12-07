@@ -1,15 +1,15 @@
 home:
-  titel: BLOOM by Jana | Persoonlijke trouwbloemen, bloemenbar & bloemenframe
-  beschrijving: 'BLOOM by Jana: persoonlijke trouwbloemen, een bloemenbar voor je gasten en bruidsboeketten bewaard in een bloemenframe. Your day. Your flowers. Your story.'
+  titel: BLOOM by Jana | Trouwbloemen, bloemenbar & bruidsboeket bewaren in Limburg
+  beschrijving: 'BLOOM by Jana uit Pelt (Limburg): persoonlijke trouwbloemen, een bloemenbar voor je trouwgasten en je bruidsboeket laten drogen, persen en inkaderen.'
   intro: Persoonlijke trouwbloemen en bloemenbelevingen. Samen creëren we een bloemenverhaal dat helemaal bij jullie past.
   jana_tekst: Hi, ik ben Jana! Het gezicht achter BLOOM by Jana. Met een grote liefde voor bloemen, mooie details en persoonlijke verhalen help ik jullie om van jullie trouwdag iets bijzonders te maken.
   cta_tekst: Hebben jullie trouwplannen en dromen jullie van bloemen die helemaal bij jullie passen? Ik denk graag met jullie mee.
   hero_alt: 'BLOOM by Jana: persoonlijke trouwbloemen'
   intro_kop: Bloemen die jullie verhaal vertellen
 frame:
-  titel: The Bloom Frame | Bruidsboeket bewaren | BLOOM by Jana
-  beschrijving: 'The Bloom Frame: laat jullie bruidsboeket drogen, persen en bewaren in een uniek bloemenkunstwerk. Reserveer jullie trouwdatum.'
-  hero_alt: 'The Bloom Frame: afgewerkt bloemenframe'
+  titel: Bruidsboeket bewaren & inkaderen in Limburg | The Bloom Frame
+  beschrijving: 'Laat je bruidsboeket drogen, persen en inkaderen tot een blijvend kunstwerk. Vlakke lijst of shadowbox, met zorg gemaakt in Pelt (Limburg). Bekijk de prijzen en reserveer.'
+  hero_alt: 'Ingelijst bruidsboeket: geperste bloemen in een kader'
   intro_kop: Some moments deserve to last forever.
   intro: |-
     Jullie trouwdag zit vol kleine en grote momenten die je voor altijd wilt koesteren. Het bruidsboeket is daar misschien wel één van de mooiste herinneringen aan.
@@ -17,11 +17,13 @@ frame:
     Met The Bloom Frame geef je die bloemen een tweede leven. Ik droog en pers jullie bloemen met zorg en verwerk ze tot een uniek kunstwerk, helemaal afgestemd op jullie smaak.
 
     Zo wordt een boeket dat één dag straalt, een herinnering die elke dag opnieuw mag bloeien.
+
+    Vanuit mijn atelier in Pelt (Limburg) laat ik bruidsboeketten drogen, persen en inkaderen voor koppels uit heel Limburg, de Kempen en ver daarbuiten. Woon je verder weg? Dan kan je je boeket ook opsturen.
   toevoeging_tekst: Geloften, een uitnodiging of een foto kunnen mee in het frame. Dat kan bij een A3-formaat.
   afsluit_kop: Your flowers. Your memories. Forever in bloom.
   afsluit_tekst: Vul het formulier in en ik bevestig jullie reservatie persoonlijk. Voorschot van €150 bij aflevering van het boeket, volledige betaling bij afhalen.
 bar:
-  titel: The Bloom Bar | Bloemenbar voor je trouwfeest | BLOOM by Jana
+  titel: The Bloom Bar | Bloemenbar voor je trouwfeest in Limburg | BLOOM by Jana
   beschrijving: 'The Bloom Bar: een interactieve bloemenbar waar trouwgasten zelf een boeketje samenstellen en mee naar huis nemen. Vraag jullie Bloom Bar aan.'
   hero_alt: 'The Bloom Bar: bloemenbar op een trouwfeest'
   intro_kop: Let love bloom, one bouquet at a time.
@@ -36,7 +38,7 @@ bar:
   afsluit_kop: Flowers, fun & a little something to take home.
   afsluit_tekst: Vertel me over jullie feest. Ik bekijk datum, locatie, aantal gasten en wensen en maak daarna persoonlijk een voorstel.
 florals:
-  titel: The Bloom Florals | Trouwbloemen & bloemenstyling | BLOOM by Jana
+  titel: Trouwbloemen & bloemenstyling in Limburg | The Bloom Florals
   beschrijving: 'The Bloom Florals: persoonlijke trouwbloemen en bloemenstyling. Van bruidsboeket en ceremoniebloemen tot tafeldecoratie en feestlocatie.'
   hero_alt: 'The Bloom Florals: trouwbloemen'
   intro_kop: A wedding day in full bloom.
